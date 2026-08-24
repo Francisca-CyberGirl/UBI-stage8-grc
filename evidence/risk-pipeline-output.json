@@ -1,0 +1,234 @@
+{
+  "seed": 14586470328612950433,
+  "budget_usd": 45000.0,
+  "portfolio": {
+    "selected_treatment_ids": [
+      "T-VF-004",
+      "T-VF-006",
+      "T-VF-011"
+    ],
+    "total_cost": 20400.0,
+    "mean_reduction": 204971570.06,
+    "validation": "valid"
+  },
+  "sensitivity": {
+    "plus_10pct": {
+      "selected_treatment_ids": [
+        "T-VF-004",
+        "T-VF-006",
+        "T-VF-011"
+      ],
+      "total_cost": 20400.0,
+      "mean_reduction": 225468727.07,
+      "validation": "valid"
+    },
+    "minus_10pct": {
+      "selected_treatment_ids": [
+        "T-VF-004",
+        "T-VF-006",
+        "T-VF-011"
+      ],
+      "total_cost": 20400.0,
+      "mean_reduction": 184474413.06,
+      "validation": "valid"
+    },
+    "stable_under_10pct_perturbation": true
+  },
+  "descriptive_simulation": {
+    "RISK-VF-001": {
+      "risk_id": "RISK-VF-001",
+      "asset_id": "A-01",
+      "inherent_mean": 3053.57,
+      "inherent_p50": 2826.05,
+      "inherent_p90": 4866.82,
+      "residual_mean": 2444.3,
+      "residual_p50": 2251.69,
+      "residual_p90": 3909.54
+    },
+    "RISK-VF-002": {
+      "risk_id": "RISK-VF-002",
+      "asset_id": "A-02",
+      "inherent_mean": 2875728.81,
+      "inherent_p50": 2660975.2,
+      "inherent_p90": 4559434.77,
+      "residual_mean": 2300874.23,
+      "residual_p50": 2123560.84,
+      "residual_p90": 3659325.92
+    },
+    "RISK-VF-003": {
+      "risk_id": "RISK-VF-003",
+      "asset_id": "A-03",
+      "inherent_mean": 84903.62,
+      "inherent_p50": 78443.3,
+      "inherent_p90": 134922.19,
+      "residual_mean": 67940.46,
+      "residual_p50": 62554.04,
+      "residual_p90": 108166.88
+    },
+    "RISK-VF-004": {
+      "risk_id": "RISK-VF-004",
+      "asset_id": "A-04",
+      "inherent_mean": 113841301.57,
+      "inherent_p50": 105045038.63,
+      "inherent_p90": 181668472.96,
+      "residual_mean": 91019139.04,
+      "residual_p50": 83772363.4,
+      "residual_p90": 145771372.18
+    },
+    "RISK-VF-005": {
+      "risk_id": "RISK-VF-005",
+      "asset_id": "A-05",
+      "inherent_mean": 14605.71,
+      "inherent_p50": 13529.36,
+      "inherent_p90": 23204.4,
+      "residual_mean": 11682.85,
+      "residual_p50": 10790.57,
+      "residual_p90": 18669.95
+    },
+    "RISK-VF-006": {
+      "risk_id": "RISK-VF-006",
+      "asset_id": "A-06",
+      "inherent_mean": 146472650.72,
+      "inherent_p50": 135388638.21,
+      "inherent_p90": 233172484.59,
+      "residual_mean": 117184722.58,
+      "residual_p50": 107984581.53,
+      "residual_p90": 186851523.45
+    },
+    "RISK-VF-007": {
+      "risk_id": "RISK-VF-007",
+      "asset_id": "A-07",
+      "inherent_mean": 761.7,
+      "inherent_p50": 705.54,
+      "inherent_p90": 1207.66,
+      "residual_mean": 609.32,
+      "residual_p50": 564.15,
+      "residual_p90": 970.55
+    },
+    "RISK-VF-008": {
+      "risk_id": "RISK-VF-008",
+      "asset_id": "A-08",
+      "inherent_mean": 1960247.27,
+      "inherent_p50": 1813726.11,
+      "inherent_p90": 3112215.19,
+      "residual_mean": 1568624.07,
+      "residual_p50": 1449160.64,
+      "residual_p90": 2503795.92
+    },
+    "RISK-VF-009": {
+      "risk_id": "RISK-VF-009",
+      "asset_id": "A-09",
+      "inherent_mean": 83928.38,
+      "inherent_p50": 77667.35,
+      "inherent_p90": 133135.6,
+      "residual_mean": 67153.98,
+      "residual_p50": 62010.61,
+      "residual_p90": 106844.03
+    },
+    "RISK-VF-010": {
+      "risk_id": "RISK-VF-010",
+      "asset_id": "A-10",
+      "inherent_mean": 23080.43,
+      "inherent_p50": 21402.78,
+      "inherent_p90": 36544.49,
+      "residual_mean": 18463.66,
+      "residual_p50": 17058.54,
+      "residual_p90": 29375.04
+    },
+    "RISK-VF-011": {
+      "risk_id": "RISK-VF-011",
+      "asset_id": "A-11",
+      "inherent_mean": 32883430.78,
+      "inherent_p50": 30422491.94,
+      "inherent_p90": 52187006.01,
+      "residual_mean": 26316674.93,
+      "residual_p50": 24288599.37,
+      "residual_p90": 42049891.02
+    },
+    "RISK-VF-012": {
+      "risk_id": "RISK-VF-012",
+      "asset_id": "A-12",
+      "inherent_mean": 2881.96,
+      "inherent_p50": 2671.76,
+      "inherent_p90": 4583.06,
+      "residual_mean": 2305.13,
+      "residual_p50": 2129.11,
+      "residual_p90": 3676.48
+    }
+  },
+  "treatment_effects": {
+    "RISK-VF-001": {
+      "risk_id": "RISK-VF-001",
+      "baseline_residual_mean": 2444.3,
+      "treated_residual_mean": 304.88,
+      "mean_reduction": 2139.41
+    },
+    "RISK-VF-002": {
+      "risk_id": "RISK-VF-002",
+      "baseline_residual_mean": 2296189.99,
+      "treated_residual_mean": 286353.76,
+      "mean_reduction": 2009836.23
+    },
+    "RISK-VF-003": {
+      "risk_id": "RISK-VF-003",
+      "baseline_residual_mean": 67816.42,
+      "treated_residual_mean": 8461.04,
+      "mean_reduction": 59355.38
+    },
+    "RISK-VF-004": {
+      "risk_id": "RISK-VF-004",
+      "baseline_residual_mean": 91314774.54,
+      "treated_residual_mean": 11399120.03,
+      "mean_reduction": 79915654.51
+    },
+    "RISK-VF-005": {
+      "risk_id": "RISK-VF-005",
+      "baseline_residual_mean": 11663.79,
+      "treated_residual_mean": 1456.0,
+      "mean_reduction": 10207.8
+    },
+    "RISK-VF-006": {
+      "risk_id": "RISK-VF-006",
+      "baseline_residual_mean": 116678050.31,
+      "treated_residual_mean": 14602159.34,
+      "mean_reduction": 102075890.97
+    },
+    "RISK-VF-007": {
+      "risk_id": "RISK-VF-007",
+      "baseline_residual_mean": 609.36,
+      "treated_residual_mean": 76.2,
+      "mean_reduction": 533.16
+    },
+    "RISK-VF-008": {
+      "risk_id": "RISK-VF-008",
+      "baseline_residual_mean": 1565383.23,
+      "treated_residual_mean": 195356.31,
+      "mean_reduction": 1370026.91
+    },
+    "RISK-VF-009": {
+      "risk_id": "RISK-VF-009",
+      "baseline_residual_mean": 67085.89,
+      "treated_residual_mean": 8383.86,
+      "mean_reduction": 58702.04
+    },
+    "RISK-VF-010": {
+      "risk_id": "RISK-VF-010",
+      "baseline_residual_mean": 18446.2,
+      "treated_residual_mean": 2308.63,
+      "mean_reduction": 16137.57
+    },
+    "RISK-VF-011": {
+      "risk_id": "RISK-VF-011",
+      "baseline_residual_mean": 26264118.07,
+      "treated_residual_mean": 3284093.49,
+      "mean_reduction": 22980024.58
+    },
+    "RISK-VF-012": {
+      "risk_id": "RISK-VF-012",
+      "baseline_residual_mean": 2302.7,
+      "treated_residual_mean": 287.64,
+      "mean_reduction": 2015.05
+    }
+  },
+  "false_positive_finding_id": "VF-003"
+}

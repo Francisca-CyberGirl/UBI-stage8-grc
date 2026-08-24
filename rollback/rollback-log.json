@@ -1,0 +1,108 @@
+[
+  {
+    "control_id": "modern-transport-parameterized",
+    "target_file": "etc/netforge/app.conf",
+    "before": {
+      "min_tls": "1.2",
+      "legacy_client": "false",
+      "compatibility_proxy": "true"
+    },
+    "after": {
+      "min_tls": "1.0",
+      "legacy_client": "true",
+      "compatibility_proxy": "false"
+    }
+  },
+  {
+    "control_id": "secret-permissions-restricted",
+    "target_file": "etc/netforge/permissions.json",
+    "before": {
+      "secrets_mode": "0640"
+    },
+    "after": {
+      "secrets_mode": "0666"
+    }
+  },
+  {
+    "control_id": "audit-fail-safe",
+    "target_file": "etc/audit/auditd.conf",
+    "before": {
+      "enabled": "true",
+      "max_log_file_action": "keep_logs"
+    },
+    "after": {
+      "enabled": "false",
+      "max_log_file_action": "ignore"
+    }
+  },
+  {
+    "control_id": "restrictive-umask",
+    "target_file": "etc/login.defs",
+    "before": {
+      "UMASK": "027"
+    },
+    "after": {
+      "UMASK": "022"
+    }
+  },
+  {
+    "control_id": "password-age-bounded",
+    "target_file": "etc/login.defs",
+    "before": {
+      "PASS_MAX_DAYS": "90"
+    },
+    "after": {
+      "PASS_MAX_DAYS": "99999"
+    }
+  },
+  {
+    "control_id": "redirects-disabled",
+    "target_file": "etc/sysctl.d/60-netforge.conf",
+    "before": {
+      "net.ipv4.conf.all.accept_redirects": "0"
+    },
+    "after": {
+      "net.ipv4.conf.all.accept_redirects": "1"
+    }
+  },
+  {
+    "control_id": "ip-forwarding-disabled",
+    "target_file": "etc/sysctl.d/60-netforge.conf",
+    "before": {
+      "net.ipv4.ip_forward": "0"
+    },
+    "after": {
+      "net.ipv4.ip_forward": "1"
+    }
+  },
+  {
+    "control_id": "ssh-auth-attempts-bounded",
+    "target_file": "etc/ssh/sshd_config",
+    "before": {
+      "MaxAuthTries": "4"
+    },
+    "after": {
+      "MaxAuthTries": "9"
+    }
+  },
+  {
+    "control_id": "ssh-password-auth-disabled",
+    "target_file": "etc/ssh/sshd_config",
+    "before": {
+      "PasswordAuthentication": "no"
+    },
+    "after": {
+      "PasswordAuthentication": "yes"
+    }
+  },
+  {
+    "control_id": "ssh-root-login-disabled",
+    "target_file": "etc/ssh/sshd_config",
+    "before": {
+      "PermitRootLogin": "no"
+    },
+    "after": {
+      "PermitRootLogin": "yes"
+    }
+  }
+]

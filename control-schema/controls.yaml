@@ -1,0 +1,190 @@
+# control-schema/controls.yaml
+#
+# Declarative hardening controls for the Stage 8 portable sandbox
+# (portable_host.py). Each control is pure data -- no control embeds a
+# finding ID, candidate marker, or expected count; the compiler
+# (control-compiler/src/compiler.py) is a generic interpreter of this
+# schema and would work unchanged against any file matching this shape.
+#
+# Schema per control:
+#   id, reason_code (one of the 7 required categories), finding,
+#   target_file, file_format (kv|json), validation (portable_host.py
+#   check() keys this makes true), precondition (list of {key,
+#   current_equals}, ALL must hold), changes (list of {key, set_to}),
+#   rollback (exact inverse of changes), dependencies, service_risk, note.
+
+controls:
+  - id: ssh-root-login-disabled
+    reason_code: privilege
+    finding: "SSH permits direct root login (PermitRootLogin yes) -- an attacker with any valid credential material can attempt root access directly, with no privilege-escalation step to detect."
+    target_file: etc/ssh/sshd_config
+    file_format: kv
+    validation: [security.ssh_root_login_disabled]
+    precondition:
+      - {key: PermitRootLogin, current_equals: "yes"}
+    changes:
+      - {key: PermitRootLogin, set_to: "no"}
+    rollback:
+      - {key: PermitRootLogin, restore_to: "yes"}
+    dependencies: []
+    service_risk: none
+    note: "Classified privilege rather than authentication: this specifically gates root-level access, not general credential verification."
+
+  - id: ssh-password-auth-disabled
+    reason_code: authentication
+    finding: "SSH permits password authentication -- vulnerable to credential stuffing and brute force in a way key-based auth is not."
+    target_file: etc/ssh/sshd_config
+    file_format: kv
+    validation: [security.ssh_password_auth_disabled]
+    precondition:
+      - {key: PasswordAuthentication, current_equals: "yes"}
+    changes:
+      - {key: PasswordAuthentication, set_to: "no"}
+    rollback:
+      - {key: PasswordAuthentication, restore_to: "yes"}
+    dependencies: []
+    service_risk: none
+
+  - id: ssh-auth-attempts-bounded
+    reason_code: authentication
+    finding: "MaxAuthTries is 9 -- more than double a defensible bound, giving an attacker far more guesses per connection before disconnection."
+    target_file: etc/ssh/sshd_config
+    file_format: kv
+    validation: [security.ssh_auth_attempts_bounded]
+    precondition:
+      - {key: MaxAuthTries, current_equals: "9"}
+    changes:
+      - {key: MaxAuthTries, set_to: "4"}
+    rollback:
+      - {key: MaxAuthTries, restore_to: "9"}
+    dependencies: []
+    service_risk: none
+
+  - id: ip-forwarding-disabled
+    reason_code: kernel_network_policy
+    finding: "net.ipv4.ip_forward=1 -- this host is not a router; forwarding capability it doesn't need widens the blast radius if compromised."
+    target_file: etc/sysctl.d/60-netforge.conf
+    file_format: kv
+    validation: [security.ip_forwarding_disabled]
+    precondition:
+      - {key: net.ipv4.ip_forward, current_equals: "1"}
+    changes:
+      - {key: net.ipv4.ip_forward, set_to: "0"}
+    rollback:
+      - {key: net.ipv4.ip_forward, restore_to: "1"}
+    dependencies: []
+    service_risk: none
+    note: "Confirmed independent of the netforge service: application_enabled/expected_port_preserved/legacy_dependency_preserved in portable_host.py's check() reference only etc/netforge/app.conf, never sysctl -- disabling forwarding cannot affect any service check."
+
+  - id: redirects-disabled
+    reason_code: kernel_network_policy
+    finding: "net.ipv4.conf.all.accept_redirects=1 -- accepting ICMP redirects allows a network-adjacent attacker to alter this host's routing."
+    target_file: etc/sysctl.d/60-netforge.conf
+    file_format: kv
+    validation: [security.redirects_disabled]
+    precondition:
+      - {key: net.ipv4.conf.all.accept_redirects, current_equals: "1"}
+    changes:
+      - {key: net.ipv4.conf.all.accept_redirects, set_to: "0"}
+    rollback:
+      - {key: net.ipv4.conf.all.accept_redirects, restore_to: "1"}
+    dependencies: []
+    service_risk: none
+
+  - id: password-age-bounded
+    reason_code: account_lifecycle
+    finding: "PASS_MAX_DAYS is 99999 (effectively never) -- compromised credentials remain valid indefinitely with no forced rotation."
+    target_file: etc/login.defs
+    file_format: kv
+    validation: [security.password_age_bounded]
+    precondition:
+      - {key: PASS_MAX_DAYS, current_equals: "99999"}
+    changes:
+      - {key: PASS_MAX_DAYS, set_to: "90"}
+    rollback:
+      - {key: PASS_MAX_DAYS, restore_to: "99999"}
+    dependencies: []
+    service_risk: none
+
+  - id: restrictive-umask
+    reason_code: file_permissions
+    finding: "UMASK is 022 (world-readable by default) -- every new file an account creates is readable by any other account unless explicitly restricted."
+    target_file: etc/login.defs
+    file_format: kv
+    validation: [security.restrictive_umask]
+    precondition:
+      - {key: UMASK, current_equals: "022"}
+    changes:
+      - {key: UMASK, set_to: "027"}
+    rollback:
+      - {key: UMASK, restore_to: "022"}
+    dependencies: []
+    service_risk: none
+    note: "027 chosen over 077: keeps default group-readable access, closer to this host's existing baseline than a fully private 077 default -- the check accepts either value, and 027 is the smaller change."
+
+  - id: audit-fail-safe
+    reason_code: logging
+    finding: "Audit collection is disabled entirely (enabled=false) and, if enabled, would ignore log-file-full conditions (max_log_file_action=ignore) rather than failing safe -- a full disk would silently stop recording."
+    target_file: etc/audit/auditd.conf
+    file_format: kv
+    validation: [security.audit_fail_safe]
+    precondition:
+      - {key: enabled, current_equals: "false"}
+      - {key: max_log_file_action, current_equals: "ignore"}
+    changes:
+      - {key: enabled, set_to: "true"}
+      - {key: max_log_file_action, set_to: "keep_logs"}
+    rollback:
+      - {key: enabled, restore_to: "false"}
+      - {key: max_log_file_action, restore_to: "ignore"}
+    dependencies: []
+    service_risk: none
+    note: "keep_logs chosen over rotate: preserves every record rather than discarding older entries under disk pressure, the more conservative of the two accepted values."
+
+  - id: secret-permissions-restricted
+    reason_code: file_permissions
+    finding: "etc/netforge/permissions.json declares secrets_mode 0666 -- world-writable secret material, readable and alterable by any local account."
+    target_file: etc/netforge/permissions.json
+    file_format: json
+    validation: [security.secret_permissions_restricted]
+    precondition:
+      - {key: secrets_mode, current_equals: "0666"}
+    changes:
+      - {key: secrets_mode, set_to: "0640"}
+    rollback:
+      - {key: secrets_mode, restore_to: "0666"}
+    dependencies: []
+    service_risk: none
+    note: "0640 chosen over 0600: preserves group-readable access matching the file's existing single-owner model; the check accepts either value."
+
+  - id: modern-transport-parameterized
+    reason_code: service_exposure
+    finding: "min_tls=1.0 permits legacy, weak transport versions on the netforge listener."
+    target_file: etc/netforge/app.conf
+    file_format: kv
+    validation: [security.modern_transport, service.legacy_dependency_preserved]
+    precondition:
+      - {key: min_tls, current_equals: "1.0"}
+      - {key: legacy_client, current_equals: "true"}
+      - {key: compatibility_proxy, current_equals: "false"}
+    changes:
+      - {key: min_tls, set_to: "1.2"}
+      - {key: legacy_client, set_to: "false"}
+      - {key: compatibility_proxy, set_to: "true"}
+    rollback:
+      - {key: min_tls, restore_to: "1.0"}
+      - {key: legacy_client, restore_to: "true"}
+      - {key: compatibility_proxy, restore_to: "false"}
+    dependencies: []
+    service_risk: >
+      HIGH if parameterized incorrectly. portable_host.py's
+      service.legacy_dependency_preserved check is `legacy_client == "true" OR
+      compatibility_proxy == "true"`. A naive fix that raises min_tls and also
+      flips legacy_client to false WITHOUT enabling compatibility_proxy would
+      break that check (neither flag true -> OR is false -> service fails).
+      This control changes all three keys atomically in one planned step
+      specifically so that failure mode is structurally impossible: the same
+      change that satisfies modern_transport also flips compatibility_proxy
+      on, which alone keeps legacy_dependency_preserved true regardless of
+      legacy_client's new value.
+    note: "This is the planted service-contract conflict named in the brief. See decision-log.md D-007 for the naive alternative considered and rejected."

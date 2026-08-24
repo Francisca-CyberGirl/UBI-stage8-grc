@@ -1,0 +1,22 @@
+{
+  "security": {
+    "audit_fail_safe": false,
+    "ip_forwarding_disabled": false,
+    "modern_transport": false,
+    "password_age_bounded": false,
+    "redirects_disabled": false,
+    "restrictive_umask": false,
+    "secret_permissions_restricted": false,
+    "ssh_auth_attempts_bounded": false,
+    "ssh_password_auth_disabled": false,
+    "ssh_root_login_disabled": false
+  },
+  "security_passed": 0,
+  "security_total": 10,
+  "service": {
+    "application_enabled": true,
+    "expected_port_preserved": true,
+    "legacy_dependency_preserved": true
+  },
+  "service_green": true
+}

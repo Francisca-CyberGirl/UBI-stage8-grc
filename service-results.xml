@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="service-acceptance-reapply" tests="3" failures="0" timestamp="2026-08-24T08:25:13Z"><testcase classname="service" name="application_enabled" /><testcase classname="service" name="expected_port_preserved" /><testcase classname="service" name="legacy_dependency_preserved" /></testsuite>

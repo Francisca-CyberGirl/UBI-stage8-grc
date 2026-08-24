@@ -1,0 +1,59 @@
+{
+  "stages": {
+    "baseline": {
+      "audit_fail_safe": false,
+      "ip_forwarding_disabled": false,
+      "modern_transport": false,
+      "password_age_bounded": false,
+      "redirects_disabled": false,
+      "restrictive_umask": false,
+      "secret_permissions_restricted": false,
+      "ssh_auth_attempts_bounded": false,
+      "ssh_password_auth_disabled": false,
+      "ssh_root_login_disabled": false
+    },
+    "apply": {
+      "audit_fail_safe": true,
+      "ip_forwarding_disabled": true,
+      "modern_transport": true,
+      "password_age_bounded": true,
+      "redirects_disabled": true,
+      "restrictive_umask": true,
+      "secret_permissions_restricted": true,
+      "ssh_auth_attempts_bounded": true,
+      "ssh_password_auth_disabled": true,
+      "ssh_root_login_disabled": true
+    },
+    "after_rollback": {
+      "audit_fail_safe": false,
+      "ip_forwarding_disabled": false,
+      "modern_transport": false,
+      "password_age_bounded": false,
+      "redirects_disabled": false,
+      "restrictive_umask": false,
+      "secret_permissions_restricted": false,
+      "ssh_auth_attempts_bounded": false,
+      "ssh_password_auth_disabled": false,
+      "ssh_root_login_disabled": false
+    },
+    "reapply": {
+      "audit_fail_safe": true,
+      "ip_forwarding_disabled": true,
+      "modern_transport": true,
+      "password_age_bounded": true,
+      "redirects_disabled": true,
+      "restrictive_umask": true,
+      "secret_permissions_restricted": true,
+      "ssh_auth_attempts_bounded": true,
+      "ssh_password_auth_disabled": true,
+      "ssh_root_login_disabled": true
+    }
+  },
+  "summary": {
+    "baseline_security_passed": 0,
+    "final_security_passed": 10,
+    "security_total": 10,
+    "deltas_achieved": 10,
+    "zero_unresolved_service_regressions": true
+  }
+}

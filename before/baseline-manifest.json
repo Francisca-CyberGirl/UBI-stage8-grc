@@ -1,0 +1,8 @@
+{
+  "etc/audit/auditd.conf": "7f1cce8974a1a0f9d5e5fc5295e4a596f7029ca359682a664af55e946f003b63",
+  "etc/login.defs": "3dbab156d99908a6019d36b4d13ecf45427759d3d089f12ff5b3baf84095fa9c",
+  "etc/netforge/app.conf": "57f6f5d3d61f8938a292ebca09e26e2d17ccf481f970015ace985160699b35e2",
+  "etc/netforge/permissions.json": "994d57ca93fa4686cfc016fba05154e26704b0933c7a018647e4f11f5e6d916f",
+  "etc/ssh/sshd_config": "4cd99fb40df328e24596c4053d2c133686c04fabd2e457d830993af978d6c334",
+  "etc/sysctl.d/60-netforge.conf": "4e0a0adc2f90fa65f1ccda376e885bc6eaed8606bb38c761d677db579852de2a"
+}
