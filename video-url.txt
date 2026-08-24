@@ -1,0 +1,30 @@
+PENDING -- REPLACE THIS ENTIRE FILE CONTENT WITH YOUR RECORDED DEFENSE URL BEFORE SUBMITTING.
+
+Per the brief and defense-readiness checklist, this file must contain the
+URL to your recorded defense video, and nothing else. The recording must:
+
+- Show your evidence marker (UBI-A8-F096E78918B7) visible somewhere in the
+  recording (e.g. cat README.md or assessment-manifest.json on screen).
+- Cover the control your private overlay names as your primary defense
+  family: AUTHENTICATION (per the overlay: "Your primary defense control
+  family is authentication; staff may select any control you actually
+  submitted within that family"). The two authentication controls actually
+  submitted are ssh-password-auth-disabled and ssh-auth-attempts-bounded
+  (see control-schema/controls.yaml) -- be ready to explain and re-run
+  either one live, since staff select which one during the defense itself,
+  not in advance.
+- Demonstrate, live, at least: the baseline check failing, applying the
+  plan, the check passing, the second run being zero-change, rollback
+  restoring the byte-exact baseline, and reapply passing again -- i.e. the
+  same lifecycle README.md's reproduction steps walk through, run live
+  rather than only shown as saved evidence files.
+- Contain no unrelated tabs, accounts, notifications, or credentials
+  (defense-readiness checklist item).
+
+Once recorded and uploaded, replace this file's content with only the URL,
+e.g.:
+
+https://drive.google.com/file/d/EXAMPLE-DO-NOT-USE-REPLACE-ME/view
+
+Then re-run the hash command from submission-contract.md to regenerate
+manifest.sha256, since editing this file changes its hash.
