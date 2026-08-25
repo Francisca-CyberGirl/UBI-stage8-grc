@@ -9,7 +9,7 @@
     "manifest_signature": "776c50e877879e4e44c4a543dec2bd15906b604401830e5c99ec001541f2a91f",
     "verified_before_use": true
   },
-  "commit": "9094e14a4a1464018da7d90d82ed8eaa1ae3fd67",
+  "commit": "84990ed1be7606964f8ec4b6060779aea89c3dec",
   "supported_environment": {
     "os": "Ubuntu 24.04 (container, portable route -- no VM/OpenSCAP required)",
     "cpu": "x86_64",
