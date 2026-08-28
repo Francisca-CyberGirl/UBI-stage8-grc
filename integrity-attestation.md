@@ -50,5 +50,5 @@ real archive and real `portable_host.py` a second time, producing
 identical results to the first verified run -- this is disclosed here as a
 process note, not because it changed any output.
 
-**Signed name:** [insert]
-**UTC date/time:** [insert]
+**Signed name:** Francisca Umejesi Nkeiruka
+**UTC date/time:** Fri Aug 28 15:00:33 UTC 2026

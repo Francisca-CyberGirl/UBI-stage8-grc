@@ -2,6 +2,7 @@
 
 **Intern:** UBI-2026-0040 **Track:** GRC **Variant:** D1
 **Evidence marker:** UBI-A8-F096E78918B7
+**GitHub repository:** https://github.com/Francisca-CyberGirl/UBI-stage8-grc
 **Assigned archive:** `grc-stage-8-shared-b2.tar.gz`, SHA-256
 `d2d2e982b6a442a50ff989edab5e343b173eebd80414ca38e40b8b4864ffd332` (verified
 against the private overlay's declared hash before extraction).
@@ -80,4 +81,4 @@ and no source file needs to change to add a new public-style case.
 | `investment-memo.pdf` | Business-facing writeup of the funding decision and every deferral's reasoning. |
 | `decision-log.md` | 8 major judgment calls (D-001 through D-008), each with evidence used and the alternative considered and rejected. |
 | `evidence-index.csv` | 10 material claims with raw artifact, exact locator, and confidence. |
-| `video-url.txt` | Placeholder pending the candidate's recorded defense (see file for instructions). |
+| `video-url.txt` | Recorded defense video URL for the Stage 8 submission. |
